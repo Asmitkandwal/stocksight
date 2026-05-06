@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: stocksight
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python -m textblob.download_corpora
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
